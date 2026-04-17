@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "milestone-tracker"
+version = "0.1.0"
+description = "Accumulating-snapshot fact for mortgage origination: folds late, duplicated and reversed milestone events in any arrival order."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "milestone-tracker contributors" }]
+dependencies = [
+  "duckdb>=1.1",
+  "polars>=1.0",
+  "typer>=0.12",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+milestone-tracker = "milestone_tracker.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/milestone_tracker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
